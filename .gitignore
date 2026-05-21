@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.exam-reference/
+backend/data/
+frontend/dist/
+.serverless/
+npm-debug.log*

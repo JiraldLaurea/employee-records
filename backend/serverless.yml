@@ -1,0 +1,44 @@
+service: employee-list-api
+
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  stage: ${opt:stage, 'dev'}
+  region: ${opt:region, 'ap-southeast-1'}
+  environment:
+    TOKEN_SECRET: ${env:TOKEN_SECRET, 'replace-this-secret-before-cloud-deploy'}
+    DB_PATH: ${env:DB_PATH, '/tmp/employees.db'}
+
+functions:
+  login:
+    handler: src/handlers/auth.login
+    events:
+      - httpApi:
+          path: /api/login
+          method: post
+  listEmployees:
+    handler: src/handlers/employees.list
+    events:
+      - httpApi:
+          path: /api/employees
+          method: get
+  createEmployee:
+    handler: src/handlers/employees.create
+    events:
+      - httpApi:
+          path: /api/employees
+          method: post
+  updateEmployee:
+    handler: src/handlers/employees.update
+    events:
+      - httpApi:
+          path: /api/employees/{id}
+          method: put
+  removeEmployee:
+    handler: src/handlers/employees.remove
+    events:
+      - httpApi:
+          path: /api/employees/{id}
+          method: delete
